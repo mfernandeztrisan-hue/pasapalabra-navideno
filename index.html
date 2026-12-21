@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasapalabra Navideño - Lengua 2º ESO</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 45%, #14532d 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+        .font-christmas {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        /* Luces navideñas superiores */
+        .christmas-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 26px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 30;
+            pointer-events: none;
+            border-bottom: 2px solid rgba(255,255,255,0.15);
+        }
+        .bulb {
+            width: 13px;
+            height: 17px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin-top: 9px;
+            animation: glow 1.5s infinite alternate;
+        }
+        .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 12px #facc15; animation-delay: 0.35s; }
+        .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation-delay: 0.7s; }
+        .bulb:nth-child(4n+4) { background: #3b82f6; box-shadow: 0 0 12px #3b82f6; animation-delay: 1.05s; }
+        @keyframes glow {
+            0% { opacity: 0.55; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Nieve cayendo */
+        .snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10%;
+            color: #fff;
+            animation: fall linear infinite;
+            text-shadow: 0 0 6px rgba(255,255,255,0.8);
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(115vh) rotate(360deg); }
+        }
+
+        /* Tarjeta cristal invernal */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 3px solid #d4af37;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 24px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Rosco circular */
+        .rosco-container {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+        }
+        .rosco-letter {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #fff;
+            transform: translate(-50%, -50%);
+            transition: all 0.25s ease;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            user-select: none;
+        }
+        @media (max-width: 420px) {
+            .rosco-letter {
+                width: 28px;
+                height: 28px;
+                font-size: 0.78rem;
+            }
+        }
+        .letter-pending {
+            background: linear-gradient(145deg, #2563eb, #1e40af);
+        }
+        .letter-skipped {
+            background: linear-gradient(145deg, #f59e0b, #b45309);
+        }
+        .letter-correct {
+            background: linear-gradient(145deg, #22c55e, #15803d);
+        }
+        .letter-wrong {
+            background: linear-gradient(145deg, #ef4444, #991b1b);
+        }
+        .letter-active {
+            transform: translate(-50%, -50%) scale(1.32);
+            border-color: #fde047;
+            box-shadow: 0 0 18px #fde047, 0 0 6px #fff;
+            z-index: 10;
+        }
+
+        /* Animaciones de feedback */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake { animation: shake 0.4s ease; }
+
+        /* Botones navideños 3D */
+        .btn-green {
+            background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
+            box-shadow: 0 4px 0 #052e16;
+            transition: transform 0.12s ease;
+        }
+        .btn-green:hover { transform: translateY(-1px); }
+        .btn-green:active { transform: translateY(3px); box-shadow: 0 1px 0 #052e16; }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+            box-shadow: 0 4px 0 #78350f;
+            transition: transform 0.12s ease;
+        }
+        .btn-gold:hover { transform: translateY(-1px); }
+        .btn-gold:active { transform: translateY(3px); box-shadow: 0 1px 0 #78350f; }
+
+        .btn-red {
+            background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+            box-shadow: 0 4px 0 #7f1d1d;
+            transition: transform 0.12s ease;
+        }
+        .btn-red:hover { transform: translateY(-1px); }
+        .btn-red:active { transform: translateY(3px); box-shadow: 0 1px 0 #7f1d1d; }
+
+        /* Animación de entrada para tarjetas */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(12px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .player-card-anim { animation: slideUpFade 0.35s ease-out both; }
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+        .animate-live { animation: livePulse 1.4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 pt-12 relative">
+    <!-- Luces de Navidad -->
+    <div class="christmas-lights" id="lights"></div>
+
+    <!-- Botones flotantes de sonido y música relajante -->
+    <div class="fixed top-9 right-4 z-30 flex items-center gap-2">
+        <button id="btn-music-toggle" onclick="toggleMusic()" title="Activar/Pausar música relajante"
+            class="bg-white/90 hover:bg-white text-gray-800 border-2 border-emerald-400 rounded-full px-3 py-1.5 text-sm font-bold shadow-lg flex items-center gap-1.5 cursor-pointer transition">
+            <span id="music-icon">🎵</span>
+            <span class="hidden sm:inline" id="music-label">Música: OFF</span>
+        </button>
+        <button id="btn-sound-toggle" onclick="toggleSound()" title="Activar/Silenciar sonido"
+            class="bg-white/90 hover:bg-white text-gray-800 border-2 border-yellow-400 rounded-full px-3 py-1.5 text-sm font-bold shadow-lg flex items-center gap-1.5 cursor-pointer transition">
+            <span id="sound-icon">🔊</span>
+            <span class="hidden sm:inline" id="sound-label">Sonido</span>
+        </button>
+    </div>
+
+    <!-- Contenedor de Nieve -->
+    <div class="snow-container" id="snow-container"></div>
+
+    <!-- Contenedor Principal -->
+    <main class="relative z-10 w-full max-w-5xl mx-auto">
+        <header class="text-center mb-6">
+            <h1 class="text-4xl sm:text-5xl font-christmas text-yellow-300 drop-shadow-lg">
+                🎄 Pasapalabra Navideño 🎅
+            </h1>
+            <p class="text-emerald-100 text-sm sm:text-base font-bold mt-1">
+                Lengua Castellana y Literatura • 2º de la ESO
+            </p>
+        </header>
+
+        <!-- PANTALLA 1: INICIO (SELECCIÓN DE ROL + MURO) -->
+        <section id="screen-start" class="space-y-6 max-w-3xl mx-auto">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-gray-800 max-w-xl mx-auto text-center">
+                <div class="text-6xl mb-3">📚✨</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mb-2">¡Completa el Rosco Navideño!</h2>
+                <p class="text-gray-600 font-medium mb-6">
+                    Elige cómo quieres entrar al juego de <strong>Lengua Castellana y Literatura de 2º de la ESO</strong>:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button onclick="showScreen('screen-student-login')" class="btn-green text-white rounded-2xl p-6 flex flex-col items-center gap-2 cursor-pointer">
+                        <span class="text-5xl">⛄</span>
+                        <span class="text-2xl font-extrabold">Soy Alumno</span>
+                        <span class="text-xs text-green-100 font-normal">Registrarse y jugar</span>
+                    </button>
+                    <button onclick="showScreen('screen-teacher-login')" class="btn-red text-white rounded-2xl p-6 flex flex-col items-center gap-2 cursor-pointer">
+                        <span class="text-5xl">🎁</span>
+                        <span class="text-2xl font-extrabold">Soy Profesor</span>
+                        <span class="text-xs text-red-100 font-normal">Ver partidas y fallos</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Muro de Jugadores Registrados -->
+            <div class="glass-card rounded-3xl p-5 sm:p-7 text-gray-800">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b-2 border-dashed border-amber-300">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">📜</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-900">Muro de Jugadores Registrados</h3>
+                    </div>
+                    <span id="wall-count-badge" class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full">
+                        0 jugadores
+                    </span>
+                </div>
+                <div id="players-wall" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
+        </section>
+
+        <!-- PANTALLA 1B: REGISTRO DE ALUMNO -->
+        <section id="screen-student-login" class="hidden glass-card rounded-3xl p-6 sm:p-10 text-gray-800 max-w-lg mx-auto">
+            <button onclick="showScreen('screen-start')" class="text-sm font-bold text-gray-500 hover:text-red-600 mb-4 flex items-center gap-1 cursor-pointer">
+                ⬅ Volver al inicio
+            </button>
+            <div class="text-center mb-5">
+                <span class="text-5xl" id="preview-avatar">🎅</span>
+                <h2 class="text-3xl font-extrabold text-emerald-800 mt-2">Registro de Alumno</h2>
+                <p class="text-gray-600 text-sm">Elige tu avatar e introduce tus datos para empezar el rosco.</p>
+            </div>
+            <form onsubmit="startGame(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1.5">Avatar Navideño</label>
+                    <div class="grid grid-cols-6 gap-2">
+                        <label class="cursor-pointer"><input type="radio" name="avatar" value="🎅" checked class="peer sr-only" onchange="updateAvatarPreview(this.value)"><div class="text-2xl sm:text-3xl text-center py-2 rounded-xl border-2 border-gray-200 bg-white peer-checked:border-red-500 peer-checked:bg-red-50 transition">🎅</div></label>
+                        <label class="cursor-pointer"><input type="radio" name="avatar" value="🦌" class="peer sr-only" onchange="updateAvatarPreview(this.value)"><div class="text-2xl sm:text-3xl text-center py-2 rounded-xl border-2 border-gray-200 bg-white peer-checked:border-amber-500 peer-checked:bg-amber-50 transition">🦌</div></label>
+                        <label class="cursor-pointer"><input type="radio" name="avatar" value="⛄" class="peer sr-only" onchange="updateAvatarPreview(this.value)"><div class="text-2xl sm:text-3xl text-center py-2 rounded-xl border-2 border-gray-200 bg-white peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">⛄</div></label>
+                        <label class="cursor-pointer"><input type="radio" name="avatar" value="🧝" class="peer sr-only" onchange="updateAvatarPreview(this.value)"><div class="text-2xl sm:text-3xl text-center py-2 rounded-xl border-2 border-gray-200 bg-white peer-checked:border-emerald-500 peer-checked:bg-emerald-50 transition">🧝</div></label>
+                        <label class="cursor-pointer"><input type="radio" name="avatar" value="🐧" class="peer sr-only" onchange="updateAvatarPreview(this.value)"><div class="text-2xl sm:text-3xl text-center py-2 rounded-xl border-2 border-gray-200 bg-white peer-checked:border-cyan-500 peer-checked:bg-cyan-50 transition">🐧</div></label>
+                        <label class="cursor-pointer"><input type="radio" name="avatar" value="🎁" class="peer sr-only" onchange="updateAvatarPreview(this.value)"><div class="text-2xl sm:text-3xl text-center py-2 rounded-xl border-2 border-gray-200 bg-white peer-checked:border-pink-500 peer-checked:bg-pink-50 transition">🎁</div></label>
+                    </div>
+                </div>
+                <div>
+                    <label for="player-name" class="block text-sm font-bold text-gray-700 mb-1">Tu Nombre</label>
+                    <input id="player-name" type="text" required placeholder="Ej: Sofía García"
+                        class="w-full px-4 py-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 focus:outline-none font-bold bg-white">
+                </div>
+                <div>
+                    <label for="player-class" class="block text-sm font-bold text-gray-700 mb-1">Tu Clase / Curso</label>
+                    <input id="player-class" type="text" required placeholder="Ej: 2ºB"
+                        class="w-full px-4 py-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 focus:outline-none font-bold bg-white">
+                </div>
+                <button type="submit" class="w-full btn-green text-white font-extrabold text-xl py-4 rounded-2xl cursor-pointer">
+                    ¡Empezar el Rosco! 🚀
+                </button>
+            </form>
+        </section>
+
+        <!-- PANTALLA 2: JUEGO (ROSCO) -->
+        <section id="screen-game" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Columna izquierda: Rosco -->
+            <div class="lg:col-span-6 flex flex-col items-center">
+                <div class="rosco-container" id="rosco">
+                    <!-- Centro del rosco con el tiempo y marcadores -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                        <div class="bg-white/95 border-4 border-yellow-400 rounded-full w-36 h-36 sm:w-44 sm:h-44 shadow-2xl flex flex-col items-center justify-center text-gray-800">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-gray-500">Tiempo</span>
+                            <span id="timer-display" class="text-3xl sm:text-4xl font-extrabold text-red-700 leading-none my-1">240</span>
+                            <div class="flex items-center gap-3 text-sm font-extrabold mt-1">
+                                <span class="text-emerald-600">✅ <span id="count-correct">0</span></span>
+                                <span class="text-red-600">❌ <span id="count-wrong">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna derecha: Pregunta y respuesta -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-5 sm:p-7 text-gray-800">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-dashed border-amber-300">
+                    <div class="flex items-center gap-2">
+                        <span id="current-letter-badge" class="w-11 h-11 rounded-full bg-blue-700 text-white font-extrabold text-2xl flex items-center justify-center border-2 border-yellow-400 shadow">A</span>
+                        <div>
+                            <div id="current-hint" class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Empieza por A</div>
+                            <div id="player-label" class="text-sm font-bold text-emerald-800">Jugador</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                        Pendientes: <span id="count-pending">26</span>
+                    </span>
+                </div>
+
+                <!-- Definición -->
+                <div id="question-card" class="bg-gradient-to-br from-emerald-800 to-green-950 text-white rounded-2xl p-5 sm:p-6 border-4 border-yellow-400 shadow-inner min-h-[130px] flex items-center justify-center text-center mb-4">
+                    <p id="question-text" class="text-lg sm:text-xl font-bold leading-snug">Cargando definición...</p>
+                </div>
+
+                <!-- Mensaje de feedback -->
+                <div id="feedback-msg" class="h-7 text-center font-extrabold text-sm sm:text-base mb-2"></div>
+
+                <!-- Formulario -->
+                <form onsubmit="checkAnswer(event)" class="space-y-3">
+                    <input type="text" id="answer-input" autocomplete="off" placeholder="Escribe tu respuesta..."
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-300 focus:border-emerald-600 focus:outline-none text-lg font-extrabold text-center bg-white">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="submit" class="btn-green text-white font-extrabold py-3.5 rounded-2xl text-lg cursor-pointer">
+                            Comprobar ✓
+                        </button>
+                        <button type="button" onclick="skipLetter()" class="btn-gold text-white font-extrabold py-3.5 rounded-2xl text-lg cursor-pointer">
+                            Pasapalabra ⏭️
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-4">
+                    <button onclick="endGame()" class="text-xs font-bold text-gray-500 hover:text-red-600 underline cursor-pointer">
+                        Terminar partida ahora
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANTALLA 3: RESULTADOS -->
+        <section id="screen-results" class="hidden glass-card rounded-3xl p-6 sm:p-8 text-gray-800 max-w-3xl mx-auto">
+            <div class="text-center mb-6">
+                <div class="text-6xl mb-2">🏆</div>
+                <h2 class="text-3xl sm:text-4xl font-christmas text-red-700">¡Fin del Rosco!</h2>
+                <p id="result-subtitle" class="text-gray-600 font-bold mt-1">¡Buen trabajo!</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                    <div class="text-xs font-bold text-emerald-700">Aciertos ✅</div>
+                    <div id="res-correct" class="text-3xl font-extrabold text-emerald-600">0</div>
+                </div>
+                <div class="bg-red-50 border border-red-200 rounded-2xl p-3">
+                    <div class="text-xs font-bold text-red-700">Fallos ❌</div>
+                    <div id="res-wrong" class="text-3xl font-extrabold text-red-600">0</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                    <div class="text-xs font-bold text-amber-700">Sin responder ⏭️</div>
+                    <div id="res-unanswered" class="text-3xl font-extrabold text-amber-600">0</div>
+                </div>
+            </div>
+
+            <!-- Revisión de respuestas -->
+            <div class="max-h-72 overflow-y-auto rounded-2xl border border-gray-200 mb-6">
+                <table class="w-full text-left border-collapse bg-white text-sm">
+                    <thead class="bg-emerald-800 text-white sticky top-0">
+                        <tr>
+                            <th class="p-2.5 text-center w-12">Letra</th>
+                            <th class="p-2.5">Respuesta correcta</th>
+                            <th class="p-2.5 text-center w-24">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-table-body" class="divide-y divide-gray-200"></tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="replayGame()" class="flex-1 btn-green text-white font-extrabold py-3.5 rounded-2xl cursor-pointer">
+                    Jugar otra vez 🔄
+                </button>
+                <button onclick="showScreen('screen-start')" class="flex-1 btn-red text-white font-extrabold py-3.5 rounded-2xl cursor-pointer">
+                    Volver al inicio 🏠
+                </button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 4: ACCESO PROFESOR -->
+        <section id="screen-teacher-login" class="hidden glass-card rounded-3xl p-6 sm:p-10 text-gray-800 max-w-md mx-auto">
+            <button onclick="showScreen('screen-start')" class="text-sm font-bold text-gray-500 hover:text-red-600 mb-4 flex items-center gap-1 cursor-pointer">
+                ⬅ Volver al inicio
+            </button>
+            <div class="text-center mb-6">
+                <span class="text-5xl">🔐</span>
+                <h2 class="text-3xl font-extrabold text-red-700 mt-2">Acceso Profesor</h2>
+                <p class="text-gray-600 text-sm mt-1">Introduce el código secreto del taller:</p>
+            </div>
+            <form onsubmit="verifyTeacherCode(event)" class="space-y-4">
+                <input type="password" id="teacher-code-input" placeholder="Código secreto..." required
+                    class="w-full text-center px-4 py-3 rounded-xl border-2 border-red-200 focus:border-red-600 focus:outline-none text-xl font-bold tracking-widest bg-white">
+                <div id="teacher-error" class="hidden text-red-600 text-sm font-bold text-center bg-red-50 border border-red-200 rounded-xl py-2">
+                    ❌ Código incorrecto. ¡Pídeselo al profesor!
+                </div>
+                <button type="submit" class="w-full btn-red text-white font-bold text-xl py-3.5 rounded-2xl cursor-pointer">
+                    Entrar al Panel 🔓
+                </button>
+            </form>
+        </section>
+
+        <!-- PANTALLA 5: PANEL DEL PROFESOR -->
+        <section id="screen-teacher-dashboard" class="hidden glass-card rounded-3xl p-6 sm:p-8 text-gray-800 max-w-4xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b-2 border-gray-200 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="text-4xl">📋</span>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-900">Panel del Profesor</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 font-medium">Seguimiento de aciertos, fallos y estado en tiempo real</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="renderTeacherTable()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer shadow">🔄 Actualizar</button>
+                    <button onclick="exportCSV()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer shadow">📥 Exportar CSV</button>
+                    <button onclick="confirmClearRecords()" class="bg-red-100 hover:bg-red-200 text-red-700 text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer border border-red-200">🗑️ Borrar todo</button>
+                    <button onclick="showScreen('screen-start')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer">Salir 🚪</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3 text-center">
+                    <div class="text-xs font-bold text-blue-700">Alumnos</div>
+                    <div id="stat-players" class="text-2xl font-extrabold text-blue-800">0</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+                    <div class="text-xs font-bold text-emerald-700">Aciertos Totales</div>
+                    <div id="stat-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+                </div>
+                <div class="bg-red-50 border border-red-200 rounded-2xl p-3 text-center">
+                    <div class="text-xs font-bold text-red-700">Fallos Totales</div>
+                    <div id="stat-wrong" class="text-2xl font-extrabold text-red-700">0</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+                    <div class="text-xs font-bold text-amber-700">Precisión Media</div>
+                    <div id="stat-accuracy" class="text-2xl font-extrabold text-amber-700">0%</div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <input type="text" id="teacher-filter-input" oninput="renderTeacherTable()"
+                    placeholder="🔍 Buscar por nombre o clase (ej: 2ºB)..."
+                    class="w-full px-4 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-600 focus:outline-none text-sm font-semibold bg-white">
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+                <table class="w-full text-left border-collapse bg-white">
+                    <thead>
+                        <tr class="bg-emerald-800 text-white text-xs sm:text-sm uppercase">
+                            <th class="p-3 font-bold">Jugador</th>
+                            <th class="p-3 font-bold">Clase</th>
+                            <th class="p-3 font-bold text-center">Estado</th>
+                            <th class="p-3 font-bold text-center">Aciertos ✅</th>
+                            <th class="p-3 font-bold text-center">Fallos ❌</th>
+                            <th class="p-3 font-bold text-center">Pasadas ⏭️</th>
+                            <th class="p-3 font-bold text-center">% Precisión</th>
+                            <th class="p-3 font-bold text-center">Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-table-body" class="divide-y divide-gray-200 text-sm"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de confirmación para borrar registros -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center text-gray-800 shadow-2xl border-4 border-red-500">
+            <div class="text-5xl mb-2">⚠️</div>
+            <h3 class="text-xl font-extrabold text-gray-900 mb-2">¿Borrar todos los registros?</h3>
+            <p class="text-sm text-gray-600 mb-6">Esta acción eliminará el historial guardado en este dispositivo.</p>
+            <div class="flex gap-3">
+                <button onclick="closeModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 font-bold py-2.5 rounded-xl cursor-pointer">Cancelar</button>
+                <button onclick="clearAllRecords()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl cursor-pointer">Sí, borrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           BANCO DE 26 PREGUNTAS (LENGUA Y LITERATURA 2º ESO)
+        ========================================================= */
+        const ROSCO_DATA = [
+            { letter: 'A', type: 'Empieza por', q: 'Palabra que modifica o describe a un sustantivo indicando una cualidad.', a: 'adjetivo' },
+            { letter: 'B', type: 'Empieza por', q: 'Texto en el que se narra la vida de una persona escrita por otra.', a: 'biografia' },
+            { letter: 'C', type: 'Empieza por', q: 'Figura retórica que compara dos elementos usando la palabra "como".', a: 'comparacion' },
+            { letter: 'D', type: 'Empieza por', q: 'Unión de dos vocales (una abierta y una cerrada o dos cerradas) en una misma sílaba.', a: 'diptongo' },
+            { letter: 'E', type: 'Empieza por', q: 'Palabra cuya sílaba tónica es la antepenúltima y siempre lleva tilde.', a: 'esdrujula' },
+            { letter: 'F', type: 'Empieza por', q: 'Relato breve cuyos personajes suelen ser animales y termina con una moraleja.', a: 'fabula' },
+            { letter: 'G', type: 'Empieza por', q: 'Tipo de palabra que lleva la sílaba tónica en la penúltima sílaba (sinónimo de llana).', a: 'grave' },
+            { letter: 'H', type: 'Empieza por', q: 'Encuentro de dos vocales seguidas que se pronuncian en sílabas distintas.', a: 'hiato' },
+            { letter: 'I', type: 'Empieza por', q: 'Forma no personal del verbo que termina en -ar, -er o -ir.', a: 'infinitivo' },
+            { letter: 'J', type: 'Empieza por', q: 'Nombre del género dramático o de una variante lingüística propia de una profesión o grupo.', a: 'jerga' },
+            { letter: 'K', type: 'Contiene la', q: 'Prefijo de origen griego que significa mil, como en el peso de un saco de regalos.', a: 'kilo' },
+            { letter: 'L', type: 'Empieza por', q: 'Género literario al que pertenece la poesía y expresa sentimientos.', a: 'lirica' },
+            { letter: 'M', type: 'Empieza por', q: 'Figura retórica que identifica dos elementos reales e imaginarios sin usar "como".', a: 'metafora' },
+            { letter: 'N', type: 'Empieza por', q: 'En sintaxis, la palabra más importante del sujeto o del predicado.', a: 'nucleo' },
+            { letter: 'Ñ', type: 'Contiene la', q: 'Sustantivo que designa a la persona que fabrica o arregla cosas de madera, o a quien vive en una casa de Navidad.', a: 'leña' },
+            { letter: 'O', type: 'Empieza por', q: 'Tipo de oración que expresa un deseo, una orden o un enunciado completo con verbo conjugado.', a: 'oracion' },
+            { letter: 'P', type: 'Empieza por', q: 'Morfema que se añade delante de la raíz de una palabra para cambiar su significado.', a: 'prefijo' },
+            { letter: 'Q', type: 'Contiene la', q: 'En morfología, conjunto de palabras con la misma raíz; o el verbo que indica afecto, como en "os ___ mucho".', a: 'querer' },
+            { letter: 'R', type: 'Empieza por', q: 'Repetición de sonidos al final de dos o más versos a partir de la última vocal acentuada.', a: 'rima' },
+            { letter: 'S', type: 'Empieza por', q: 'Palabras que tienen un significado igual o muy parecido.', a: 'sinonimos' },
+            { letter: 'T', type: 'Empieza por', q: 'Signo ortográfico gráfico que marca la sílaba tónica en determinadas palabras.', a: 'tilde' },
+            { letter: 'U', type: 'Empieza por', q: 'En narración, parte del cuento en la que se presenta a los personajes? No, en sílabas: una sílaba tiene al menos una vocal; palabra que se forma al quitar la penúltima? Mejor: palabra cuya sílaba tónica es la ___ sílaba (aguda).', a: 'ultima' },
+            { letter: 'V', type: 'Empieza por', q: 'Cada una de las líneas que forman un poema.', a: 'verso' },
+            { letter: 'W', type: 'Contiene la', q: 'Página digital o espacio en internet donde se publican textos y noticias.', a: 'web' },
+            { letter: 'X', type: 'Contiene la', q: 'Sustantivo que designa la parte de la gramática que estudia el orden y función de las palabras en la oración.', a: 'sintaxis' },
+            { letter: 'Y', type: 'Empieza por', q: 'Conjunción copulativa que une palabras u oraciones.', a: 'y' },
+            { letter: 'Z', type: 'Contiene la', q: 'En ortografía, letra que se escribe delante de a, o, u para el sonido /θ/ como en la palabra ___ (sinónimo de calzado).', a: 'zapato' }
+        ];
+
+        /* =========================================================
+           ESTADO Y SONIDOS
+        ========================================================= */
+        let states = []; // 'pending' | 'skipped' | 'correct' | 'wrong'
+        let currentIndex = 0;
+        let timeLeft = 240;
+        let timerId = null;
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        /* =========================================================
+           MÚSICA RELAJANTE DE FONDO (CAJA DE MÚSICA NAVIDEÑA)
+        ========================================================= */
+        let musicPlaying = false;
+        let musicTimerId = null;
+        let musicStep = 0;
+
+        // Melodía suave estilo caja de música navideña (frecuencias en Hz)
+        const RELAXING_MELODY = [
+            392.00, 493.88, 587.33, 493.88, // Sol4, Si4, Re5, Si4
+            329.63, 392.00, 493.88, 392.00, // Mi4, Sol4, Si4, Sol4
+            261.63, 329.63, 392.00, 523.25, // Do4, Mi4, Sol4, Do5
+            293.66, 369.99, 440.00, 587.33, // Re4, Fa#4, La4, Re5
+            392.00, 493.88, 587.33, 783.99, // Sol4, Si4, Re5, Sol5
+            659.25, 587.33, 493.88, 392.00, // Mi5, Re5, Si4, Sol4
+            523.25, 493.88, 440.00, 392.00, // Do5, Si4, La4, Sol4
+            440.00, 392.00, 369.99, 392.00  // La4, Sol4, Fa#4, Sol4
+        ];
+
+        function playMusicNote(freq) {
+            if (!musicPlaying) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                // Onda senoidal suave para un timbre cálido y relajante
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                // Envolvente suave (ataque lento y caída larga tipo campanita)
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 1.65);
+            } catch (e) {}
+        }
+
+        function toggleMusic() {
+            musicPlaying = !musicPlaying;
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+            const btn = document.getElementById('btn-music-toggle');
+
+            if (musicPlaying) {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                icon.textContent = '🎶';
+                label.textContent = 'Música: ON';
+                btn.classList.add('bg-emerald-50', 'border-emerald-600');
+                playMusicNote(RELAXING_MELODY[musicStep % RELAXING_MELODY.length]);
+                musicStep++;
+                musicTimerId = setInterval(() => {
+                    if (!musicPlaying) return;
+                    playMusicNote(RELAXING_MELODY[musicStep % RELAXING_MELODY.length]);
+                    musicStep++;
+                }, 900);
+            } else {
+                icon.textContent = '🎵';
+                label.textContent = 'Música: OFF';
+                btn.classList.remove('bg-emerald-50', 'border-emerald-600');
+                clearInterval(musicTimerId);
+                musicTimerId = null;
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-label').textContent = soundEnabled ? 'Sonido' : 'Silencio';
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now); osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(165, now + 0.12);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now); osc.stop(now + 0.3);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                    osc.start(now); osc.stop(now + 0.15);
+                }
+            } catch (e) {}
+        }
+
+        /* =========================================================
+           NAVEGACIÓN, ALMACENAMIENTO Y LÓGICA DEL ROSCO
+        ========================================================= */
+        const STORAGE_KEY = 'pasapalabra_lengua_registros_v1';
+        let currentSession = { sessionId: null, avatar: '🎅', name: '', class: '' };
+
+        function updateAvatarPreview(emoji) {
+            document.getElementById('preview-avatar').textContent = emoji;
+        }
+
+        function getCurrentTimeStr() {
+            return new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function getRecords() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
+        }
+
+        function saveRecord(record) {
+            const records = getRecords();
+            const idx = records.findIndex(r => r.sessionId && r.sessionId === record.sessionId);
+            if (idx !== -1) records[idx] = record;
+            else records.unshift(record);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            renderPlayersWall();
+        }
+
+        function syncCurrentSession(status) {
+            if (!currentSession.sessionId) return;
+            const correct = states.filter(s => s === 'correct').length;
+            const wrong = states.filter(s => s === 'wrong').length;
+            const skipped = states.filter(s => s === 'skipped' || s === 'pending').length;
+            saveRecord({
+                sessionId: currentSession.sessionId,
+                avatar: currentSession.avatar,
+                name: currentSession.name,
+                class: currentSession.class,
+                status: status,
+                correct: correct,
+                wrong: wrong,
+                skipped: skipped,
+                date: getCurrentTimeStr()
+            });
+        }
+
+        function renderPlayersWall() {
+            const records = getRecords();
+            const wall = document.getElementById('players-wall');
+            const badge = document.getElementById('wall-count-badge');
+            if (!wall || !badge) return;
+            badge.textContent = `${records.length} ${records.length === 1 ? 'jugador' : 'jugadores'}`;
+            wall.innerHTML = '';
+
+            if (records.length === 0) {
+                wall.innerHTML = `
+                    <div class="col-span-full text-center py-6 px-4 bg-emerald-50/70 rounded-2xl border-2 border-dashed border-emerald-200">
+                        <div class="text-4xl mb-1">🎄</div>
+                        <p class="font-extrabold text-emerald-900">Aún no hay alumnos registrados</p>
+                        <p class="text-xs text-gray-600 mt-0.5">¡Pulsa en "Soy Alumno" y sé el primero en aparecer aquí!</p>
+                    </div>`;
+                return;
+            }
+
+            records.forEach((rec, i) => {
+                const isPlaying = rec.status === 'Jugando...';
+                const statusBadge = isPlaying
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full animate-live">🟢 Jugando...</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full">✓ Finalizado</span>`;
+                const card = document.createElement('div');
+                card.className = 'player-card-anim bg-white border-2 border-amber-200 rounded-2xl p-3 shadow-sm flex items-center gap-3';
+                card.style.animationDelay = `${Math.min(i * 0.05, 0.4)}s`;
+                card.innerHTML = `
+                    <div class="text-3xl bg-gradient-to-br from-emerald-50 to-amber-50 p-2 rounded-xl border border-amber-200">${escapeHtml(rec.avatar || '🎅')}</div>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-extrabold text-gray-900 truncate leading-tight">${escapeHtml(rec.name)}</div>
+                        <div class="text-xs font-bold text-emerald-700">${escapeHtml(rec.class)}</div>
+                        <div class="mt-1">${statusBadge}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-lg font-extrabold text-emerald-600 leading-none">${rec.correct}</div>
+                        <div class="text-[10px] font-bold text-gray-400">aciertos</div>
+                    </div>`;
+                wall.appendChild(card);
+            });
+        }
+
+        function showScreen(id) {
+            ['screen-start', 'screen-student-login', 'screen-game', 'screen-results', 'screen-teacher-login', 'screen-teacher-dashboard'].forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+            if (id === 'screen-start') renderPlayersWall();
+            if (id === 'screen-teacher-login') {
+                document.getElementById('teacher-code-input').value = '';
+                document.getElementById('teacher-error').classList.add('hidden');
+            }
+        }
+        function createSnow() {
+            const container = document.getElementById('snow-container');
+            const glyphs = ['❄️', '❅', '❆', '•'];
+            for (let i = 0; i < 40; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                flake.style.opacity = Math.random() * 0.6 + 0.3;
+                flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        function createLights() {
+            const container = document.getElementById('lights');
+            if (!container) return;
+            const count = Math.floor(window.innerWidth / 45);
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = 'bulb';
+                container.appendChild(bulb);
+            }
+        }
+
+        function buildRosco() {
+            const rosco = document.getElementById('rosco');
+            if (!rosco) return;
+            rosco.querySelectorAll('.rosco-letter').forEach(el => el.remove());
+
+            const total = ROSCO_DATA.length;
+            const radius = 44; // porcentaje del contenedor
+            ROSCO_DATA.forEach((item, i) => {
+                const angle = (i / total) * 2 * Math.PI - Math.PI / 2;
+                const x = 50 + radius * Math.cos(angle);
+                const y = 50 + radius * Math.sin(angle);
+                const btn = document.createElement('div');
+                btn.id = `rosco-letter-${i}`;
+                btn.className = 'rosco-letter letter-pending';
+                btn.style.left = `${x}%`;
+                btn.style.top = `${y}%`;
+                btn.textContent = item.letter;
+                rosco.appendChild(btn);
+            });
+        }
+
+        /* =========================================================
+           NORMALIZACIÓN DE TEXTO
+        ========================================================= */
+        function normalizeText(str) {
+            return String(str)
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
+
+        function startGame(event) {
+            if (event) event.preventDefault();
+            const nameVal = document.getElementById('player-name').value.trim();
+            const classVal = document.getElementById('player-class').value.trim();
+            const avatarVal = document.querySelector('input[name="avatar"]:checked')?.value || '🎅';
+            if (!nameVal || !classVal) return;
+
+            currentSession = { sessionId: Date.now().toString(), avatar: avatarVal, name: nameVal, class: classVal };
+            document.getElementById('player-label').textContent = `${avatarVal} ${nameVal} (${classVal})`;
+
+            states = ROSCO_DATA.map(() => 'pending');
+            currentIndex = 0;
+            timeLeft = 240;
+
+            syncCurrentSession('Jugando...');
+            buildRosco();
+            updateCounts();
+            updateQuestionUI();
+            document.getElementById('feedback-msg').textContent = '';
+            document.getElementById('timer-display').textContent = timeLeft;
+
+            showScreen('screen-game');
+            document.getElementById('answer-input').focus();
+
+            clearInterval(timerId);
+            timerId = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer-display').textContent = timeLeft;
+                if (timeLeft <= 0) endGame();
+            }, 1000);
+        }
+
+        function replayGame() {
+            currentSession.sessionId = Date.now().toString();
+            states = ROSCO_DATA.map(() => 'pending');
+            currentIndex = 0;
+            timeLeft = 240;
+            syncCurrentSession('Jugando...');
+            buildRosco();
+            updateCounts();
+            updateQuestionUI();
+            document.getElementById('feedback-msg').textContent = '';
+            document.getElementById('timer-display').textContent = timeLeft;
+            showScreen('screen-game');
+            document.getElementById('answer-input').focus();
+            clearInterval(timerId);
+            timerId = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer-display').textContent = timeLeft;
+                if (timeLeft <= 0) endGame();
+            }, 1000);
+        }
+
+        function updateRoscoColors() {
+            ROSCO_DATA.forEach((_, i) => {
+                const el = document.getElementById(`rosco-letter-${i}`);
+                if (!el) return;
+                el.className = 'rosco-letter';
+                if (states[i] === 'pending') el.classList.add('letter-pending');
+                else if (states[i] === 'skipped') el.classList.add('letter-skipped');
+                else if (states[i] === 'correct') el.classList.add('letter-correct');
+                else if (states[i] === 'wrong') el.classList.add('letter-wrong');
+                if (i === currentIndex) el.classList.add('letter-active');
+            });
+        }
+
+        function updateCounts() {
+            const correct = states.filter(s => s === 'correct').length;
+            const wrong = states.filter(s => s === 'wrong').length;
+            const pending = states.filter(s => s === 'pending' || s === 'skipped').length;
+            document.getElementById('count-correct').textContent = correct;
+            document.getElementById('count-wrong').textContent = wrong;
+            document.getElementById('count-pending').textContent = pending;
+        }
+
+        function updateQuestionUI() {
+            const item = ROSCO_DATA[currentIndex];
+            document.getElementById('current-letter-badge').textContent = item.letter;
+            document.getElementById('current-hint').textContent = `${item.type} ${item.letter}`;
+            document.getElementById('question-text').textContent = item.q;
+            document.getElementById('answer-input').value = '';
+            updateRoscoColors();
+        }
+
+        function moveToNextPending() {
+            const hasMore = states.some(s => s === 'pending' || s === 'skipped');
+            if (!hasMore) {
+                endGame();
+                return;
+            }
+            let next = (currentIndex + 1) % ROSCO_DATA.length;
+            while (states[next] === 'correct' || states[next] === 'wrong') {
+                next = (next + 1) % ROSCO_DATA.length;
+            }
+            currentIndex = next;
+            updateQuestionUI();
+            document.getElementById('answer-input').focus();
+        }
+
+        function checkAnswer(e) {
+            e.preventDefault();
+            const input = document.getElementById('answer-input');
+            const userVal = normalizeText(input.value);
+            if (!userVal) return;
+
+            const item = ROSCO_DATA[currentIndex];
+            const correctVal = normalizeText(item.a);
+            const feedback = document.getElementById('feedback-msg');
+            const card = document.getElementById('question-card');
+
+            if (userVal === correctVal) {
+                states[currentIndex] = 'correct';
+                playSound('correct');
+                feedback.textContent = `✅ ¡Correcto! Era "${item.a.toUpperCase()}"`;
+                feedback.className = 'h-7 text-center font-extrabold text-sm sm:text-base mb-2 text-emerald-600';
+            } else {
+                states[currentIndex] = 'wrong';
+                playSound('wrong');
+                feedback.textContent = `❌ ¡Fallaste! La respuesta era "${item.a.toUpperCase()}"`;
+                feedback.className = 'h-7 text-center font-extrabold text-sm sm:text-base mb-2 text-red-600';
+                card.classList.remove('animate-shake');
+                void card.offsetWidth;
+                card.classList.add('animate-shake');
+            }
+
+            updateCounts();
+            syncCurrentSession('Jugando...');
+            moveToNextPending();
+        }
+
+        function skipLetter() {
+            states[currentIndex] = 'skipped';
+            playSound('skip');
+            const feedback = document.getElementById('feedback-msg');
+            feedback.textContent = `⏭️ Pasapalabra en la "${ROSCO_DATA[currentIndex].letter}"`;
+            feedback.className = 'h-7 text-center font-extrabold text-sm sm:text-base mb-2 text-amber-600';
+            updateCounts();
+            syncCurrentSession('Jugando...');
+            moveToNextPending();
+        }
+
+        function endGame() {
+            clearInterval(timerId);
+            syncCurrentSession('Finalizado');
+            const correct = states.filter(s => s === 'correct').length;
+            const wrong = states.filter(s => s === 'wrong').length;
+            const unanswered = states.length - correct - wrong;
+
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-unanswered').textContent = unanswered;
+
+            const nameVal = document.getElementById('player-label').textContent;
+            document.getElementById('result-subtitle').textContent = `${nameVal}, has conseguido ${correct} de ${ROSCO_DATA.length} aciertos.`;
+
+            const tbody = document.getElementById('results-table-body');
+            tbody.innerHTML = '';
+            ROSCO_DATA.forEach((item, i) => {
+                const st = states[i];
+                const badge = st === 'correct'
+                    ? '<span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">Acierto</span>'
+                    : st === 'wrong'
+                    ? '<span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-red-100 text-red-800">Fallo</span>'
+                    : '<span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">Pasada</span>';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-2.5 text-center font-extrabold text-blue-800">${item.letter}</td>
+                    <td class="p-2.5 font-bold text-gray-800 uppercase">${item.a}</td>
+                    <td class="p-2.5 text-center">${badge}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            showScreen('screen-results');
+        }
+
+        /* =========================================================
+           PANEL DEL PROFESOR (Código secreto: "staff")
+        ========================================================= */
+        function verifyTeacherCode(event) {
+            event.preventDefault();
+            const code = document.getElementById('teacher-code-input').value.trim().toLowerCase();
+            const err = document.getElementById('teacher-error');
+            if (code === 'staff') {
+                err.classList.add('hidden');
+                renderTeacherTable();
+                showScreen('screen-teacher-dashboard');
+            } else {
+                err.classList.remove('hidden');
+                playSound('wrong');
+            }
+        }
+
+        function renderTeacherTable() {
+            const allRecords = getRecords();
+            const filterVal = (document.getElementById('teacher-filter-input')?.value || '').trim().toLowerCase();
+            const records = filterVal
+                ? allRecords.filter(r => (r.name || '').toLowerCase().includes(filterVal) || (r.class || '').toLowerCase().includes(filterVal))
+                : allRecords;
+
+            const tbody = document.getElementById('teacher-table-body');
+            tbody.innerHTML = '';
+            let totalCorrect = 0, totalWrong = 0;
+
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-gray-500 font-semibold">${allRecords.length === 0 ? 'Aún no hay alumnos registrados. ⛄' : 'No se encontraron alumnos con ese filtro. 🔍'}</td></tr>`;
+            } else {
+                records.forEach(rec => {
+                    const total = rec.correct + rec.wrong;
+                    const acc = total > 0 ? Math.round((rec.correct / total) * 100) : 0;
+                    totalCorrect += rec.correct;
+                    totalWrong += rec.wrong;
+                    const accColor = acc >= 80 ? 'text-emerald-700 bg-emerald-100' : acc >= 50 ? 'text-amber-700 bg-amber-100' : 'text-red-700 bg-red-100';
+                    const isPlaying = rec.status === 'Jugando...';
+                    const statusHtml = isPlaying
+                        ? `<span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300 animate-live">Jugando</span>`
+                        : `<span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">Finalizado</span>`;
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-emerald-50/60 transition';
+                    tr.innerHTML = `
+                        <td class="p-3 font-bold text-gray-800 flex items-center gap-2"><span class="text-xl">${escapeHtml(rec.avatar || '🎅')}</span><span>${escapeHtml(rec.name)}</span></td>
+                        <td class="p-3 font-semibold text-gray-600">${escapeHtml(rec.class)}</td>
+                        <td class="p-3 text-center">${statusHtml}</td>
+                        <td class="p-3 text-center font-extrabold text-emerald-600">${rec.correct}</td>
+                        <td class="p-3 text-center font-extrabold text-red-600">${rec.wrong}</td>
+                        <td class="p-3 text-center font-extrabold text-amber-600">${rec.skipped ?? 0}</td>
+                        <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${accColor}">${acc}%</span></td>
+                        <td class="p-3 text-center text-xs text-gray-500 font-semibold">${escapeHtml(rec.date || '-')}</td>`;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            const totalAll = totalCorrect + totalWrong;
+            document.getElementById('stat-players').textContent = records.length;
+            document.getElementById('stat-correct').textContent = totalCorrect;
+            document.getElementById('stat-wrong').textContent = totalWrong;
+            document.getElementById('stat-accuracy').textContent = (totalAll > 0 ? Math.round((totalCorrect / totalAll) * 100) : 0) + '%';
+        }
+
+        function exportCSV() {
+            const records = getRecords();
+            if (records.length === 0) return;
+            const headers = ['Nombre', 'Clase', 'Estado', 'Aciertos', 'Fallos', 'Pasadas', 'Precision (%)', 'Hora'];
+            const rows = records.map(r => {
+                const total = r.correct + r.wrong;
+                const acc = total > 0 ? Math.round((r.correct / total) * 100) : 0;
+                return [`"${String(r.name || '').replace(/"/g, '""')}"`, `"${String(r.class || '').replace(/"/g, '""')}"`, `"${r.status || 'Finalizado'}"`, r.correct, r.wrong, r.skipped ?? 0, acc, `"${r.date || ''}"`].join(',');
+            });
+            const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'pasapalabra_lengua_resultados.csv';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function confirmClearRecords() { document.getElementById('custom-modal').classList.remove('hidden'); }
+        function closeModal() { document.getElementById('custom-modal').classList.add('hidden'); }
+        function clearAllRecords() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+            closeModal();
+            renderTeacherTable();
+            renderPlayersWall();
+        }
+
+        window.onload = function () {
+            createLights();
+            createSnow();
+            renderPlayersWall();
+            window.addEventListener('resize', createLights);
+        };
+    </script>
+</body>
+</html>
